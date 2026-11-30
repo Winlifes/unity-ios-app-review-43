@@ -1,0 +1,53 @@
+{
+  "app": {
+    "apple_id": "",
+    "bundle_id": "",
+    "version": "",
+    "build": "",
+    "sku": "",
+    "primary_locale": "en-US"
+  },
+  "exported_project": "Build/iOS",
+  "built_app": "Build/Game.xcarchive",
+  "metadata": {
+    "en-US": {
+      "name": "",
+      "subtitle": "",
+      "description": "",
+      "promotional_text": "",
+      "keywords": "",
+      "support_url": "",
+      "privacy_url": ""
+    }
+  },
+  "competitors": [],
+  "asset_scope": "todo",
+  "asset_pairs": [],
+  "features": {
+    "iap": null,
+    "subscriptions": null,
+    "accounts": null,
+    "social_login": null,
+    "tracking": null,
+    "ads": null,
+    "camera": null,
+    "microphone": null,
+    "location": null
+  },
+  "reference_markers": [],
+  "additional_inputs": [],
+  "manual": {
+    "fingerprint": "",
+    "checked_on": "",
+    "checks": {
+      "game_experience": {"status": "todo", "evidence": ""},
+      "content_rights": {"status": "todo", "evidence": ""},
+      "store_visuals": {"status": "todo", "evidence": ""},
+      "release_history": {"status": "todo", "evidence": ""},
+      "service_ownership": {"status": "todo", "evidence": ""},
+      "privacy_runtime": {"status": "todo", "evidence": ""},
+      "device_test": {"status": "todo", "evidence": ""},
+      "age_rating": {"status": "todo", "evidence": ""}
+    }
+  }
+}

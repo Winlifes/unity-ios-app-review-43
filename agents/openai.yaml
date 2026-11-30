@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity iOS 提审 4.3 风险核验"
+  short_description: "自动检查 Unity iOS 游戏包、隐私清单、资源 MD5 与商店资料"
+  default_prompt: "用 $unity-ios-app-review-43 对这个 Unity 工程运行自动化验收，检查游戏包、隐私清单、资源 MD5 和美区商店资料，并结合实际测试证据输出结果。"
