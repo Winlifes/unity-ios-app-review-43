@@ -4,7 +4,7 @@
 
 用于 Unity iOS 游戏和美区 App Store 资料的 Codex Skill。自动扫描工程、Xcode 导出、最终 `.app` 或 `.xcarchive`、商店字段、竞品文案及指定资源对照，生成逐项 JSON 与 Markdown 验收报告。
 
-**当前版本 1.2.1 · Python 3.9+ · MIT**
+**当前版本 1.2.2 · Python 3.9+ · MIT**
 
 ## 安装
 

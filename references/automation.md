@@ -76,6 +76,8 @@ python3 ~/.codex/skills/unity-ios-app-review-43/scripts/audit_release.py \
 
 读取所提供导出目录和最终应用中的 `PrivacyInfo.xcprivacy`，检查 plist 格式、追踪字段、域名格式、收集数据条目的必要字段及用途值、必需原因 API 条目和非空原因数组。枚举值与原因码是否覆盖真实行为需要结合 Apple 最新要求和实际 SDK 复核。
 
+域名检查兼容供应商清单中的纯域名与 HTTP(S) 域名 URL，拒绝路径、查询、片段和末尾斜线。源码扫描中的二进制 plist 先按 plist 解析，再检查文本线索。必需原因 API 的空顶层数组仍按 Apple TN3181 标记不通过，需根据实际 API 使用情况补充或移除该空字段。
+
 最终包中发现 `UnityFramework.framework` 缺少随包隐私清单时报告不通过。源代码扫描排除 `Library`、`Temp` 等缓存目录，跳过超过 2 MiB 的文本并在报告中注明。源代码提示反映所扫描文件的内容，构建时生成配置、运行时数据流、签名、图像相似性和实际交互由对应人工检查覆盖。
 
 加密声明缺少时提示核对 App Store Connect 问卷。根据实际加密使用情况填写声明。 [Apple 隐私清单说明](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files) · [无效隐私清单排查](https://developer.apple.com/documentation/technotes/tn3181-debugging-invalid-privacy-manifest) · [加密声明](https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption)

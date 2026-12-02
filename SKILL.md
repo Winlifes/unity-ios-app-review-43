@@ -2,7 +2,7 @@
 name: unity-ios-app-review-43
 description: 自动检查并验收 Unity iOS 游戏包与美区 App Store 元数据。执行包身份、隐私清单、关卡资源 MD5、商店字段与竞品文案重复度检查，汇总逐文件发现，并结合实际玩法、素材权利和运行时证据完成验收。
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Unity iOS 游戏 4.3 风险核验

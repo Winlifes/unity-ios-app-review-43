@@ -5,6 +5,7 @@ import plistlib
 import re
 import shutil
 import subprocess
+from urllib.parse import urlsplit
 from xml.parsers.expat import ExpatError
 
 from audit_support import check, file_hash, read_bytes, read_text, resolve_path, walk_files
@@ -36,6 +37,17 @@ SOURCE_INDICATORS = {
 def domain_valid(value):
     if not isinstance(value, str) or len(value) > 253:
         return False
+    if "://" in value:
+        # Vendor manifests also use absolute HTTPS domain URLs. TN3181 excludes
+        # path/query components and trailing slashes; keep those checks strict.
+        try:
+            parsed = urlsplit(value)
+            if (parsed.scheme not in {"http", "https"} or parsed.path or parsed.query
+                    or parsed.fragment or parsed.username or parsed.password or parsed.port):
+                return False
+            value = parsed.hostname or ""
+        except ValueError:
+            return False
     labels = value.rstrip(".").split(".")
     return len(labels) >= 2 and all(
         re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?", label)
@@ -270,8 +282,15 @@ def inspect_source(project, config, inputs):
                                       "Source file exceeds the 2 MiB text scan limit."))
                 continue
             try:
-                text = read_text(path, inputs)
-            except (OSError, UnicodeError) as error:
+                if path.suffix.lower() == ".plist":
+                    data = read_bytes(path, inputs)
+                    if data.startswith(b"bplist00"):
+                        text = plistlib.dumps(plistlib.loads(data), fmt=plistlib.FMT_XML).decode("utf-8")
+                    else:
+                        text = read_text(path, inputs)
+                else:
+                    text = read_text(path, inputs)
+            except (OSError, ValueError, ExpatError, plistlib.InvalidFileException) as error:
                 findings.append(check("source.read", "review", path,
                                       "Source could not be read: " + str(error)))
                 continue

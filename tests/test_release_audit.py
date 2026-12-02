@@ -223,6 +223,33 @@ class ReleaseAuditTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertTrue(any(item["id"] == "privacy.unity_manifest" for item in report["checks"]))
 
+    def test_vendor_https_domain_urls_without_paths_are_supported(self):
+        self.manifest.write_bytes(plistlib.dumps({
+            "NSPrivacyTracking": True,
+            "NSPrivacyTrackingDomains": ["https://consent.vendor.dev", "tracking.vendor.dev"],
+        }))
+        self.attest()
+        code, report, _ = self.audit()
+        self.assertEqual(code, 0)
+        self.assertFalse(any(item["id"] == "privacy.manifest_structure" and item["status"] == "fail" for item in report["checks"]))
+
+    def test_tracking_domain_urls_with_invalid_components_are_rejected(self):
+        for domain in ("https://consent.vendor.dev/", "https://consent.vendor.dev?key=value",
+                       "https://user@consent.vendor.dev", "https://consent.vendor.dev#fragment"):
+            with self.subTest(domain=domain):
+                self.manifest.write_bytes(plistlib.dumps({"NSPrivacyTracking": True, "NSPrivacyTrackingDomains": [domain]}))
+                code, report, _ = self.audit()
+                self.assertEqual(code, 2)
+
+    def test_binary_source_plist_is_parsed_without_false_read_error(self):
+        path = self.project / "Assets/Plugin/Info.plist"
+        path.parent.mkdir()
+        path.write_bytes(plistlib.dumps({"CFBundleName": "VendorLibrary"}, fmt=plistlib.FMT_BINARY))
+        self.attest()
+        code, report, _ = self.audit()
+        self.assertEqual(code, 0)
+        self.assertFalse(any(item["id"] == "source.read" for item in report["checks"]))
+
     def test_compiled_identity_mismatch_and_permissions_block(self):
         self.info["CFBundleIdentifier"] = "com.other.game"
         self.config["features"]["camera"] = True
