@@ -2,7 +2,7 @@
 name: unity-ios-app-review-43
 description: 自动检查并验收 Unity iOS 游戏包与美区 App Store 元数据。执行包身份、隐私清单、关卡资源 MD5、商店字段与竞品文案重复度检查，汇总逐文件发现，并结合实际玩法、素材权利和运行时证据完成验收。
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Unity iOS 游戏 4.3 风险核验
@@ -14,6 +14,8 @@ metadata:
 每次启用本 Skill 时，先用 Python 运行本目录的 `scripts/update_skill.py --auto`。来源固定为 [Winlifes/unity-ios-app-review-43](https://github.com/Winlifes/unity-ios-app-review-43) 的正式 Release，24 小时内复用检查结果。返回 `updated` 后重新读取本 Skill 和本次需要的参考文件，再执行验收。更新失败时使用当前版本并说明原因。本地文件被修改时保留修改，按 [更新说明](references/updates.md) 处理。
 
 取得用户指向的工程后，按 [自动化检查](references/automation.md) 使用已有资料填充 [配置样例](assets/release-audit.example.json)，运行 [audit_release.py](scripts/audit_release.py)。检查源工程、所提供的 Xcode 导出和最终应用包、商店字段、竞品文案和资源 MD5，输出逐项 JSON 与 Markdown 报告。
+
+需要运行验证时，按 [Unity 运行环境恢复](references/unity-runtime-recovery.md) 打开目标工程并检查工具链。MCP 断连时先恢复连接；工程缺少兼容的 MCP 时，在已授权的验收范围内完成必要安装。继续到编译就绪、项目身份和实际运行结果核验，不把“端点未启动”直接当成无法验收的结论。保留其他工程和用户已有修改。
 
 先处理报告中的不通过项和待核验项，再执行下面的实际内容验收。人工通过记录使用真实测试证据和本次报告的输入指纹，输入改变时复核受影响内容。说明未执行的范围及证据缺口，结合自动检查和人工结果给出结论。
 

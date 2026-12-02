@@ -4,7 +4,7 @@
 
 用于 Unity iOS 游戏和美区 App Store 资料的 Codex Skill。自动扫描工程、Xcode 导出、最终 `.app` 或 `.xcarchive`、商店字段、竞品文案及指定资源对照，生成逐项 JSON 与 Markdown 验收报告。
 
-**当前版本 1.2.0 · Python 3.9+ · MIT**
+**当前版本 1.2.1 · Python 3.9+ · MIT**
 
 ## 安装
 
@@ -34,6 +34,8 @@ python3 ~/.codex/skills/unity-ios-app-review-43/scripts/audit_release.py \
 每次创建独立的报告目录，包含 `audit.json` 和 `audit.md`。退出码 `0` 表示配置范围内检查完成，`1` 表示输入或执行错误，`2` 表示存在不通过项，`3` 表示需要资料或人工复核。[自动化说明](references/automation.md) 列出字段、覆盖范围和人工证据格式。
 
 检查包含包身份、隐私清单结构、权限用途说明、商店字段限制、SKU 记录冲突、竞品文字比较和资源 MD5 对照。源码扫描提供 SDK 与残留标识线索。实际玩法、视觉呈现、素材权利、运行时隐私及设备表现仍需实测，人工结果绑定本次输入指纹。
+
+运行验收前会按 [Unity 运行环境恢复](references/unity-runtime-recovery.md) 检查目标 Editor 与 MCP，打开未启动的工程，并在已授权范围内补齐兼容的 MCP 依赖、恢复连接和核对项目身份。恢复后继续实际运行验证。
 
 ## 自动更新
 

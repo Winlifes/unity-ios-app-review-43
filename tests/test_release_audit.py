@@ -17,7 +17,7 @@ SKILL = WORKSPACE
 os.environ["UNITY_IOS_REVIEW_AUTO_UPDATE"] = "0"
 SCRIPT = SKILL / "scripts/audit_release.py"
 sys.path.insert(0, str(SKILL / "scripts"))
-from audit_release import CORE_MANUAL_CHECKS, FEATURES  # noqa: E402
+from audit_release import CORE_MANUAL_CHECKS, FEATURES, version as skill_version  # noqa: E402
 from inspect_listing import inspect_url  # noqa: E402
 
 
@@ -136,7 +136,7 @@ class ReleaseAuditTests(unittest.TestCase):
     def test_missing_manual_evidence_is_incomplete(self):
         code, report, _ = self.audit()
         self.assertEqual(code, 3)
-        self.assertEqual(report["skill_version"], "1.2.0")
+        self.assertEqual(report["skill_version"], skill_version())
         self.assertTrue(any(item["id"] == "manual.game_experience" and item["status"] == "review" for item in report["checks"]))
 
     def test_attestation_roundtrip_and_hidden_keyword_gap(self):
