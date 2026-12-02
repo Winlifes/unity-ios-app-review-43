@@ -35,7 +35,7 @@ python3 ~/.codex/skills/unity-ios-app-review-43/scripts/audit_release.py \
 
 ## 竞品资料和 MD5
 
-`competitors` 每项使用下面的结构，保留可核实的原文。
+`competitors` 是现有脚本的对照输入，既可放已确认竞品，也可放商店查重样本；脚本不验证用户参考关系。在独立的 [验收身份记录](review-context.md) 中标明每个 Apple ID 的角色和确认依据，汇总报告分别呈现。不要把搜索命中自动称为实际竞品。每项使用下面的结构，保留可核实的原文。
 
 ```json
 {
@@ -100,5 +100,7 @@ python3 ~/.codex/skills/unity-ios-app-review-43/scripts/audit_release.py \
   "evidence": "当前 build 的 App Store Connect 加密问卷核验记录"
 }
 ```
+
+团队允许项在项目决定记录中处理，不填写成 `manual.checks` 的技术通过，也不使用 `manual.resolutions` 覆盖明确不通过项。保留原始自动报告，汇总报告分别给出技术结果与本轮整改状态。修复、改名或身份澄清后同步更新输入、人工记录和报告生成逻辑，不能只改最终 Markdown。具体复验方式见 [验收身份与复验记录](review-context.md)。
 
 规则核对日期与 Skill 版本随报告输出。正式提审仍按 Skill 要求核对 Apple 最新规范，实际审核结果用于后续校准内部阈值。
